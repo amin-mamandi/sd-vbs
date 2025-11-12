@@ -10,7 +10,11 @@ int main(int argc, char* argv[])
     F2D *x, *y, *v, *interestPnts, *Fcur, *int1, *int2;
     I2D *Icur;
     int i, j;
-    unsigned int* start, *endC, *elapsed;
+    // unsigned int* start, *endC, *elapsed;
+
+    struct timespec *start, *endC;
+    unsigned long long *elapsed; 
+
     char im1[100], im2[100];
     
     if(argc < 2)

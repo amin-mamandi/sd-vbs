@@ -20,7 +20,10 @@ int main(int argc, char* argv[])
     int maxVal = -1000;
     int lev = 10;
 
-    unsigned int* start, *endC, *elapsed;
+    // unsigned int* start, *endC, *elapsed;
+    // unsigned int *start, *endC, *elapsed;
+    struct timespec *start, *endC;
+    unsigned long long *elapsed;
     char im1[100], im2[100];
     
     if(argc < 2)

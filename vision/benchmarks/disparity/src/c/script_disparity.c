@@ -12,7 +12,9 @@ int main(int argc, char* argv[])
     int cols = 32;
     I2D *imleft, *imright, *retDisparity;
 
-    unsigned int *start, *endC, *elapsed;
+    // unsigned int *start, *endC, *elapsed;
+    struct timespec *start, *endC;
+    unsigned long long *elapsed;
     
     int i, j;
     char im1[100], im2[100], timFile[100];

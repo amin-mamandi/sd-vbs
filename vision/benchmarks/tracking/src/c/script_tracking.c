@@ -18,7 +18,11 @@ int main(int argc, char* argv[])
     int numFind, m, n;
     F2D *np_temp;
 
-    unsigned int* start, *end, *elapsed, *elt;
+    // unsigned int* start, *end, *elapsed, *elt;
+    unsigned int* elt;
+
+    struct timespec *start, *end;
+    unsigned long long *elapsed;
     char im1[100];
     int counter=2;
     float accuracy = 0.03;

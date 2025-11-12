@@ -11,12 +11,18 @@ Author: Sravanthi Kota Venkata
 #include "timingUtils.h"
 #include "sdvbs_common.h"
 
-unsigned int * photonEndTiming()
+#include <time.h>
+
+unsigned int* photonEndTiming()
 {
-	unsigned int *array;
-    array = (unsigned int*)malloc(sizeof(unsigned int)*2);
-
-	magic_timing_begin(array[0], array[1]);
-	return array;
+    unsigned int* array = (unsigned int*)malloc(sizeof(unsigned int) * 2);
+    struct timespec ts;
+    
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    
+    // Store seconds and nanoseconds
+    array[0] = (unsigned int)ts.tv_sec;
+    array[1] = (unsigned int)ts.tv_nsec;
+    
+    return array;
 }
-

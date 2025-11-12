@@ -36,7 +36,9 @@ int main(int argc, char* argv[])
     F2D *image;
     int rows, cols, i, j;
     F2D* frames;
-    unsigned int* startTime, *endTime, *elapsed;    
+    // unsigned int* startTime, *endTime, *elapsed;   
+    struct timespec *startTime, *endTime;
+    unsigned long long *elapsed; 
     
     char imSrc[100];
     

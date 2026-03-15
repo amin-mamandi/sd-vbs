@@ -36,9 +36,9 @@ int main(int argc, char* argv[])
     F2D *image;
     int rows, cols, i, j;
     F2D* frames;
-    unsigned int* startTime, *endTime, *elapsed;    
+    unsigned int *startTime, *endTime, *elapsed;
     
-    char imSrc[100];
+    char imSrc[1024];
     
     if(argc < 2)
     {
@@ -46,7 +46,8 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    sprintf(imSrc, "%s/1.bmp", argv[1]);
+    if (snprintf(imSrc, sizeof(imSrc), "%s/1.bmp", argv[1]) >= (int)sizeof(imSrc))
+        return -1;
 
     im = readImage(imSrc);
     image = fiDeepCopy(im);

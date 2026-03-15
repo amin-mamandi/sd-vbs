@@ -10,8 +10,9 @@ int main(int argc, char* argv[])
     F2D *x, *y, *v, *interestPnts, *Fcur, *int1, *int2;
     I2D *Icur;
     int i, j;
-    unsigned int* start, *endC, *elapsed;
-    char im1[100], im2[100];
+    unsigned int *start, *endC, *elapsed;
+
+    char im1[1024], im2[1024];
     
     if(argc < 2)
     {
@@ -19,8 +20,10 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    sprintf(im1, "%s/1.bmp", argv[1]);
-    sprintf(im2, "%s/2.bmp", argv[1]);
+    if (snprintf(im1, sizeof(im1), "%s/1.bmp", argv[1]) >= (int)sizeof(im1))
+        return -1;
+    if (snprintf(im2, sizeof(im2), "%s/2.bmp", argv[1]) >= (int)sizeof(im2))
+        return -1;
 
     Icur = readImage(im1);
     rows = Icur->height;

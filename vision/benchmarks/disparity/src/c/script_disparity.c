@@ -14,10 +14,8 @@ int main(int argc, char* argv[])
 
     unsigned int *start, *endC, *elapsed;
     
-    int i, j;
-    char im1[100], im2[100], timFile[100];
+    char im1[1024], im2[1024];
     int WIN_SZ=8, SHIFT=64;
-    FILE* fp;
     
     if(argc < 2)
     {
@@ -25,8 +23,10 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    sprintf(im1, "%s/1.bmp", argv[1]);
-    sprintf(im2, "%s/2.bmp", argv[1]);
+    if (snprintf(im1, sizeof(im1), "%s/1.bmp", argv[1]) >= (int)sizeof(im1))
+        return -1;
+    if (snprintf(im2, sizeof(im2), "%s/2.bmp", argv[1]) >= (int)sizeof(im2))
+        return -1;
     
     imleft = readImage(im1);
     imright = readImage(im2);

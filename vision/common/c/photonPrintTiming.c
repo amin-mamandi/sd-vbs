@@ -11,12 +11,13 @@ Author: Sravanthi Kota Venkata
 #include "timingUtils.h"
 #include "sdvbs_common.h"
 
-void photonPrintTiming(unsigned int * elapsed)
+#include <time.h>
+
+void photonPrintTiming(unsigned int* elapsed)
 {
-    if(elapsed[1] == 0)
-	    printf("Cycles elapsed\t\t- %u\n\n", elapsed[0]);
-    else
-	    printf("Cycles elapsed\t\t- %u%u\n\n", elapsed[1], elapsed[0]);
+    double total_seconds = (double)elapsed[0] + ((double)elapsed[1] / 1000000000.0);
+    printf("Elapsed time: %u.%09u seconds (%.9f s)\n", 
+           elapsed[0], elapsed[1], total_seconds);
 }
 
 /** End of C Code **/

@@ -19,9 +19,8 @@ int main(int argc, char* argv[])
     int minVal = 1000;
     int maxVal = -1000;
     int lev = 10;
-
-    unsigned int* start, *endC, *elapsed;
-    char im1[100], im2[100];
+    unsigned int *start, *endC, *elapsed;
+    char im1[1024], im2[1024];
     
     if(argc < 2)
     {
@@ -29,7 +28,8 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    sprintf(im1, "%s/1.bmp", argv[1]);
+    if (snprintf(im1, sizeof(im1), "%s/1.bmp", argv[1]) >= (int)sizeof(im1))
+        return -1;
 
     I = readImage(im1);
     rows = I->height;

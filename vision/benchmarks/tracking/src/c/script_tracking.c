@@ -17,9 +17,8 @@ int main(int argc, char* argv[])
 
     int numFind, m, n;
     F2D *np_temp;
-
-    unsigned int* start, *end, *elapsed, *elt;
-    char im1[100];
+    unsigned int *start, *end, *elapsed, *elt;
+    char im1[1024];
     int counter=2;
     float accuracy = 0.03;
     int count;
@@ -30,7 +29,8 @@ int main(int argc, char* argv[])
         return -1;
     }
 
-    sprintf(im1, "%s/1.bmp", argv[1]);
+    if (snprintf(im1, sizeof(im1), "%s/1.bmp", argv[1]) >= (int)sizeof(im1))
+        return -1;
 
     N_FEA = 1600;
     WINSZ = 4;
@@ -160,7 +160,14 @@ int main(int argc, char* argv[])
 for(count=1; count<=counter; count++)
 {
     /** Read image **/
-    sprintf(im1, "%s/%d.bmp", argv[1], count);
+    if (snprintf(im1, sizeof(im1), "%s/%d.bmp", argv[1], count) >= (int)sizeof(im1))
+    {
+        fFreeHandle(blurred_level1);
+        fFreeHandle(blurred_level2);
+        fFreeHandle(features);
+        free(elapsed);
+        return -1;
+    }
     Ic = readImage(im1);
     rows = Ic->height;
     cols = Ic->width;

@@ -11,18 +11,23 @@ Author: Sravanthi Kota Venkata
 #include "timingUtils.h"
 #include "sdvbs_common.h"
 
-unsigned int * photonReportTiming(unsigned int* startCycles,unsigned int* endCycles)
+#include <time.h>
+
+unsigned int* photonReportTiming(unsigned int* start, unsigned int* end)
 {
-
-    unsigned int *elapsed;
-    elapsed = (unsigned int*)malloc(sizeof(unsigned int)*2);
-	unsigned long long start = (((unsigned long long)0x0) | startCycles[0]) << 32 | startCycles[1];
-	unsigned long long end = (((unsigned long long)0x0) | endCycles[0]) << 32 | endCycles[1];
-	unsigned long long diff = end - start;
-	elapsed[0] = (unsigned int)(diff >> 32);
-	elapsed[1] = (unsigned int)(diff & 0xffffffff);
+    unsigned int* elapsed = (unsigned int*)malloc(sizeof(unsigned int) * 2);
+    
+    // Calculate elapsed time, handling nanosecond overflow
+    if (end[1] < start[1]) {
+        // Need to borrow a second
+        elapsed[0] = end[0] - start[0] - 1;
+        elapsed[1] = end[1] + 1000000000 - start[1];
+    } else {
+        elapsed[0] = end[0] - start[0];
+        elapsed[1] = end[1] - start[1];
+    }
+    
     return elapsed;
-
 }
 
 /** End of C Code **/

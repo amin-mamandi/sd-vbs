@@ -33,7 +33,7 @@ I2D* readImage(const char* pathName)
 
     unsigned char tempb,tempg,tempr,tempjunk[12];
     int ta;
-    I2D* srcImage;
+    I2D* srcImage = NULL;
 
     FILE *input;
     input = fopen(pathName,"rb");

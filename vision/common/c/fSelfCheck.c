@@ -16,6 +16,11 @@ int fSelfCheck(F2D* in1, char* path, float tol)
     c1 = in1->width;
 
     buffer = (float*)malloc(sizeof(float)*r1*c1);
+    if (buffer == NULL)
+    {
+        printf("Error: Could not allocate expected buffer \n");
+        return -1;
+    }
 
     sprintf(file, "%s/expected_C.txt", path);
     fd = fopen(file, "r");
@@ -23,19 +28,22 @@ int fSelfCheck(F2D* in1, char* path, float tol)
     if(fd == NULL)
     {
         printf("Error: Expected file not opened %s\n", file);
+        free(buffer);
         return -1;
     }
    
-    while(!feof(fd))
+    while(count < (r1*c1))
     {
-        fscanf(fd, "%f", &buffer[count]);
+        if (fscanf(fd, "%f", &buffer[count]) != 1)
+            break;
         count++;
     }
-    count--;
 
     if(count != (r1*c1))
     {
         printf("Checking error: dimensions mismatch. Expected = %d, Observed = %d \n", count, (r1*c1));
+        fclose(fd);
+        free(buffer);
         return -1;
     }
     
@@ -46,6 +54,8 @@ int fSelfCheck(F2D* in1, char* path, float tol)
         if( (inVal-buffer[i])>tol || (buffer[i]-inVal)>tol )
         {
             printf("Mismatch %d: (%f, %f)\n", i, buffer[i], inVal);
+            fclose(fd);
+            free(buffer);
             return -1;
         }
     }

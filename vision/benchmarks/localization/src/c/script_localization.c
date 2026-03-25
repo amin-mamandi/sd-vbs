@@ -473,6 +473,8 @@ int main(int argc, char* argv[])
     elt = photonReportTiming(start, endC);
     elapsed[0] += elt[0];
     elapsed[1] += elt[1];
+    elapsed[0] += elapsed[1] / 1000000000U;
+    elapsed[1] = elapsed[1] % 1000000000U;
 
     free(start);
     free(endC);
@@ -539,6 +541,5 @@ int main(int argc, char* argv[])
     return 0;
 
 }
-
 
 

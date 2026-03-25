@@ -243,6 +243,8 @@ for(count=1; count<=counter; count++)
     elt = photonReportTiming(start, end);
     elapsed[0] += elt[0];
     elapsed[1] += elt[1];
+    elapsed[0] += elapsed[1] / 1000000000U;
+    elapsed[1] = elapsed[1] % 1000000000U;
     
     free(start);
     free(elt);
@@ -274,6 +276,5 @@ for(count=1; count<=counter; count++)
     return 0;
 
 }
-
 
 

@@ -15,9 +15,11 @@ Author: Sravanthi Kota Venkata
 
 void photonPrintTiming(unsigned int* elapsed)
 {
-    double total_seconds = (double)elapsed[0] + ((double)elapsed[1] / 1000000000.0);
+    unsigned int seconds = elapsed[0] + (elapsed[1] / 1000000000U);
+    unsigned int nanoseconds = elapsed[1] % 1000000000U;
+    double total_seconds = (double)seconds + ((double)nanoseconds / 1000000000.0);
     printf("Elapsed time: %u.%09u seconds (%.9f s)\n", 
-           elapsed[0], elapsed[1], total_seconds);
+           seconds, nanoseconds, total_seconds);
 }
 
 /** End of C Code **/
